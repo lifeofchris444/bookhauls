@@ -5,12 +5,20 @@ import { useState } from "react";
 // ─────────────────────────────────────────────────────────────
 //  QUICK SETUP — edit these two values
 // ─────────────────────────────────────────────────────────────
-const AFFILIATE_LINK = "https://linkthem.net/?offer_id=4348&aff_id=26188"; // ← your affiliate/offer URL (every CTA uses it)
+const AFFILIATE_LINK = "https://linkthem.net/?offer_id=4347&aff_id=26188"; // ← your affiliate/offer URL (every CTA uses it)
 
 const GREEN = "#1E5E3E";
 const GREEN_DEEP = "#0E3A25";
 const GREEN_BRIGHT = "#2E7D53";
 const INK = "#111213";
+const HOLIDAY_RED = "#C8102E";
+
+const GIFT_ICON =
+  "M4 10h16v10.5H4z M3 6.5h18V10H3z M12 6.5v14 M12 6.5c-1.8 0-4.2-.6-4.2-2.2 0-1.3 1.4-1.8 2.4-1.2 1 .6 1.8 2 1.8 3.4z M12 6.5c1.8 0 4.2-.6 4.2-2.2 0-1.3-1.4-1.8-2.4-1.2-1 .6-1.8 2-1.8 3.4z";
+const TREE_ICON = "M12 3l4.5 6H14l4 5.5h-3l4 5.5H5l4-5.5H6l4-5.5H7.5z M12 20v1.5";
+const SNOWFLAKE_ICON =
+  "M12 3v18 M4.2 7.5l15.6 9 M4.2 16.5l15.6-9 M9.8 4.8L12 7l2.2-2.2 M9.8 19.2L12 17l2.2 2.2";
+const STOCKING_ICON = "M8 3h7.5v9.2l-2.8 5.3a3.6 3.6 0 01-6.4-3.3L8 11.2z M8 6.6h7.5";
 
 const STEPS = [
   {
@@ -31,31 +39,31 @@ const STEPS = [
   },
   {
     t: "Receive your discount",
-    d: "Delivered straight to your inbox.",
+    d: "Delivered straight to your inbox — just in time for Christmas.",
     icon: "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 01-10 0V4z M7 6H4v1a4 4 0 004 4 M17 6h3v1a4 4 0 01-4 4",
   },
 ];
 
 const CATEGORIES = [
   {
-    t: "Books & Bestsellers",
-    d: "Hardcover bestsellers, box sets, and signed editions.",
+    t: "Books & Box Sets",
+    d: "Hardcover bestsellers, special editions, and signed copies ready to wrap for every reader on your list.",
     icon: "M4 5a2 2 0 012-2h5v18H6a2 2 0 01-2-2V5z M20 5a2 2 0 00-2-2h-5v18h5a2 2 0 002-2V5z",
   },
   {
     t: "Games & Puzzles",
-    d: "Board games, puzzles, and building brick sets.",
+    d: "Board games, jigsaw puzzles, and building sets for family game nights over the break.",
     icon: "M4 8a4 4 0 014-4h8a4 4 0 014 4v8a4 4 0 01-4 4H8a4 4 0 01-4-4V8z M8 10v4 M6 12h4 M15 10h.01 M17 13h.01",
   },
   {
-    t: "Journals & Stationery",
-    d: "Leather journals, fountain pens, and planners.",
+    t: "Journals & Planners",
+    d: "Leather journals, fountain pens, and 2027 planners that make thoughtful gifts.",
     icon: "M6 4h9l3 3v13a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1z M9 9h6 M9 13h6 M9 17h4",
   },
   {
-    t: "Music & Collectibles",
-    d: "Vinyl records, collector's editions, and figures.",
-    icon: "M12 3a9 9 0 100 18 9 9 0 000-18z M12 10a2 2 0 100 4 2 2 0 000-4z",
+    t: "Stocking Stuffers & Vinyl",
+    d: "Book lights, bookmarks, vinyl records, and collectible figures that fit perfectly in a stocking.",
+    icon: STOCKING_ICON,
   },
 ];
 
@@ -70,7 +78,7 @@ const FAQS = [
   },
   {
     q: "How long do they take?",
-    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two.",
+    a: "Typically 10-20 minutes per deal. Most users complete all required deals within a few hours spread across a day or two — plenty of time before Christmas.",
   },
 ];
 
@@ -162,7 +170,7 @@ export default function BNRewardLander() {
         @keyframes cardShine { 0%, 55% { background-position: 135% 0; } 85%, 100% { background-position: -60% 0; } }
         .icon-bob { animation: iconBob 4.5s ease-in-out infinite; }
         @keyframes iconBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-5deg); } }
-        .cat-spark { position: absolute; top: 16px; right: 18px; color: #1E5E3E; animation: sparkTwinkle 3.4s ease-in-out infinite; }
+        .cat-spark { position: absolute; top: 16px; right: 18px; color: #C8102E; animation: sparkTwinkle 3.4s ease-in-out infinite; }
         @keyframes sparkTwinkle { 0%, 100% { transform: scale(.75) rotate(0deg); opacity: .15; } 50% { transform: scale(1.2) rotate(25deg); opacity: .45; } }
 
         .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.16,1,.3,1); }
@@ -196,20 +204,19 @@ export default function BNRewardLander() {
       >
         {/* ambient glow orbs */}
         <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: "#4E9B72" }} />
-        <div className="orb w-80 h-80 top-1/3 -right-20" style={{ backgroundColor: "#0E3A25", animationDelay: "-6s" }} />
+        <div className="orb w-80 h-80 top-1/3 -right-20" style={{ backgroundColor: HOLIDAY_RED, opacity: 0.35, animationDelay: "-6s" }} />
         {/* drifting icons */}
         <div className="drifter left-[8%] top-[30%]">
-          <Icon d="M12 3l2.2 4.9L19 9l-4 3.4 1.3 5.1L12 14.8 7.7 17.5 9 12.4 5 9l4.8-1.1z" color="#fff" className="w-8 h-8" />
+          <Icon d={TREE_ICON} color="#fff" className="w-9 h-9" />
         </div>
         <div className="drifter right-[10%] top-[18%]" style={{ animationDelay: "-3s" }}>
-          <Icon
-            d="M3 10h18v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z M12 10v11 M3 14h18"
-            color="#fff"
-            className="w-9 h-9"
-          />
+          <Icon d={SNOWFLAKE_ICON} color="#fff" className="w-9 h-9" />
         </div>
         <div className="drifter left-[16%] bottom-[12%]" style={{ animationDelay: "-5s" }}>
-          <Icon d="M6 7h12l1 14H5L6 7z M9 7a3 3 0 016 0" color="#fff" className="w-8 h-8" />
+          <Icon d={GIFT_ICON} color="#fff" className="w-8 h-8" />
+        </div>
+        <div className="drifter right-[14%] bottom-[18%]" style={{ animationDelay: "-7s" }}>
+          <Icon d={SNOWFLAKE_ICON} color="#fff" className="w-8 h-8" />
         </div>
 
         <div className="relative mx-auto max-w-3xl px-6 pt-12 pb-20 md:pt-20 md:pb-24 text-center">
@@ -219,12 +226,11 @@ export default function BNRewardLander() {
               Applications Open
             </span>
             <h1 className="mt-6 font-black tracking-tight leading-[1.08] sm:leading-[1.03] text-[1.5rem] min-[368px]:text-[1.7rem] min-[400px]:text-[1.9rem] min-[432px]:text-[2.05rem] min-[464px]:text-[2.25rem] min-[496px]:text-[2.4rem] min-[528px]:text-[2.55rem] min-[560px]:text-[2.75rem] min-[608px]:text-[3rem] min-[640px]:text-[3.15rem] min-[672px]:text-[3.35rem] min-[704px]:text-[3.5rem] min-[736px]:text-[3.7rem] min-[768px]:text-[3.85rem] text-balance">
-              The{" "}
-              <span style={{ color: "#FFD84D" }}>Barnes &amp; Noble Discounts</span>{" "}
-              They Don&apos;t Advertise
+              {"The Barnes & Noble Discounts They Don't Advertise"}
             </h1>
             <p className="mt-6 text-lg md:text-xl text-white/85 max-w-[19rem] sm:max-w-xl mx-auto leading-relaxed text-pretty">
-              Discover how readers are unlocking hidden discount codes on books, journals, games, music, and more.
+              Discover how readers are unlocking hidden discount codes on books, games, journals, and stocking stuffers
+              this holiday season.
             </p>
             <div className="mt-9 flex items-center justify-center gap-x-5 gap-y-10 sm:gap-y-5 flex-wrap">
               <CTAButton large>Apply Now</CTAButton>
@@ -338,11 +344,11 @@ export default function BNRewardLander() {
       <section style={{ backgroundColor: "#F7F7F8" }}>
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20 text-center">
           <div>
-            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: GREEN }}>
-              Unlock rewards
+            <div className="text-sm font-semibold tracking-widest uppercase" style={{ color: HOLIDAY_RED }}>
+              Holiday savings
             </div>
             <h2 className="mt-3 font-black tracking-tight text-3xl md:text-5xl text-balance">
-              What You Can Do With Your Discount
+              What You Can Do With Your Discount This Holiday Season
             </h2>
           </div>
 
@@ -368,8 +374,8 @@ export default function BNRewardLander() {
                     <Icon d={c.icon} className="w-7 h-7" />
                   </div>
                 </div>
-                <div className="relative">
-                  <h3 className="font-bold text-2xl">{c.t}</h3>
+                <div className="relative min-w-0 flex-1">
+                  <h3 className="font-bold text-2xl text-balance">{c.t}</h3>
                   <p className="mt-2 text-gray-600 leading-relaxed">{c.d}</p>
                 </div>
               </div>
@@ -452,7 +458,13 @@ export default function BNRewardLander() {
           />
         ))}
         <div className="orb w-96 h-96 -top-24 -left-24" style={{ backgroundColor: "#5FAF82", opacity: 0.35 }} />
-        <div className="orb w-80 h-80 -bottom-24 -right-16" style={{ backgroundColor: "#0E3A25", animationDelay: "-5s" }} />
+        <div className="orb w-80 h-80 -bottom-24 -right-16" style={{ backgroundColor: HOLIDAY_RED, opacity: 0.35, animationDelay: "-5s" }} />
+        <div className="drifter left-[10%] top-[20%]" style={{ animationDelay: "-2s" }}>
+          <Icon d={SNOWFLAKE_ICON} color="#fff" className="w-8 h-8" />
+        </div>
+        <div className="drifter right-[12%] bottom-[22%]" style={{ animationDelay: "-6s" }}>
+          <Icon d={TREE_ICON} color="#fff" className="w-9 h-9" />
+        </div>
 
         <div className="relative mx-auto max-w-4xl px-6 py-16 md:py-24 text-center text-white">
           <div>
@@ -461,11 +473,11 @@ export default function BNRewardLander() {
               Applications Open
             </span>
             <h2 className="mt-6 font-black tracking-tight text-4xl md:text-6xl leading-[1.05] text-balance">
-              Ready to Start Saving?
+              Ready to Start Saving This Holiday Season?
             </h2>
             <p className="mt-4 text-white/85 text-lg max-w-xl mx-auto leading-relaxed text-pretty">
-              Join thousands of readers who have already claimed their summer discount code. Your next great read is just
-              a few clicks away.
+              Join thousands of readers who have already claimed their discount code before Christmas. Your next great
+              read is just a few clicks away.
             </p>
           </div>
 

@@ -1,9 +1,5 @@
-import BNRewardLander from "@/components/bn-lander";
+import BNRewardLander from "@/components/bn-lander"
 
-export default function Home() {
-  return (
-    <main>
-      <BNRewardLander />
-    </main>
-  );
+export default function Page() {
+  return <BNRewardLander />
 }

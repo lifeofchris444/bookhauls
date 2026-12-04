@@ -9,25 +9,34 @@ const inter = Inter({
   variable: "--font-inter",
 })
 
+const SITE_URL = "https://www.bookhauls.com"
+const SITE_NAME = "BookHauls"
+const TITLE = "The Barnes & Noble Discounts They Don't Advertise"
+const DESCRIPTION =
+  "Discover how readers are unlocking hidden discount codes on books, games, journals, and stocking stuffers this holiday season. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.bookhauls.com"),
-  title: "The Barnes & Noble Discounts They Don't Advertise",
-  description:
-    "Discover how readers are unlocking hidden discount codes on books, journals, games, music, and more.",
-  applicationName: "BookHauls",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "Barnes & Noble discounts",
     "Barnes & Noble coupon codes",
     "Barnes & Noble promo code",
-    "book discounts",
-    "cheap books online",
-    "Nook e-reader deals",
-    "bookish gifts",
+    "Barnes & Noble Christmas deals",
+    "Barnes & Noble holiday sale",
+    "book gifts for Christmas",
+    "book box sets",
+    "board games and puzzles",
+    "leather journals and planners",
+    "bookish stocking stuffers",
+    "vinyl records",
     "BookTok reads",
   ],
-  authors: [{ name: "BookHauls", url: "https://www.bookhauls.com" }],
-  creator: "BookHauls",
-  publisher: "BookHauls",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   category: "shopping",
   alternates: {
     canonical: "/",
@@ -53,30 +62,28 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://www.bookhauls.com",
-    title: "The Barnes & Noble Discounts They Don't Advertise",
-    description:
-      "Discover how readers are unlocking hidden discount codes on books, journals, games, music, and more.",
-    siteName: "BookHauls",
+    url: SITE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: SITE_NAME,
     locale: "en_US",
     images: [
       {
         url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Barnes & Noble discounts for books, journals, games, and music",
+        width: 1376,
+        height: 768,
+        alt: "Flat-lay of a stack of hardcover books tied with red ribbon, a board game, a leather journal and fountain pen, a vinyl record, and a red stocking of bookmarks on a deep evergreen background",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Barnes & Noble Discounts They Don't Advertise",
-    description:
-      "Discover how readers are unlocking hidden discount codes on books, journals, games, music, and more.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
   other: {
-    "apple-mobile-web-app-title": "BookHauls",
+    "apple-mobile-web-app-title": SITE_NAME,
   },
 }
 
@@ -96,7 +103,7 @@ export default function RootLayout({
     <html lang="en" className="bg-white">
       <body className={`${inter.variable} font-sans antialiased`}>
         {children}
-        <Analytics />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )
