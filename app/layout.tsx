@@ -9,11 +9,11 @@ const inter = Inter({
   variable: "--font-inter",
 })
 
-const SITE_URL = "https://www.bookhauls.com"
-const SITE_NAME = "BookHauls"
-const TITLE = "The Barnes & Noble Discounts They Don't Advertise"
+const SITE_URL = "https://www.barnesandnoblediscounts.com"
+const SITE_NAME = "Barnes & Noble $500 Gift Card"
+const TITLE = "Barnes & Noble Gift Card"
 const DESCRIPTION =
-  "Discover how readers are unlocking hidden discount codes on books, games, journals, and stocking stuffers this holiday season. Complete 5+ deals in five simple steps and get your discount delivered straight to your inbox."
+  "Follow the steps below to receive your $500 gift card. Complete each step to qualify. Verification is required before your $500 gift card is issued."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,18 +21,19 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "Barnes & Noble discounts",
-    "Barnes & Noble coupon codes",
+    "Barnes & Noble $500 gift card",
+    "Barnes & Noble gift card",
     "Barnes & Noble promo code",
-    "Barnes & Noble Christmas deals",
-    "Barnes & Noble holiday sale",
-    "book gifts for Christmas",
-    "book box sets",
-    "board games and puzzles",
-    "leather journals and planners",
-    "bookish stocking stuffers",
-    "vinyl records",
-    "BookTok reads",
+    "Barnes & Noble deals",
+    "Barnes & Noble $500 gift card program",
+    "Barnes & Noble holiday savings",
+    "books",
+    "eReaders",
+    "toys",
+    "gifts",
+    "NOOK",
+    "bestsellers",
+    "holiday shopping deals",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -52,14 +53,6 @@ export const metadata: Metadata = {
     },
   },
   generator: "v0.app",
-  icons: {
-    icon: [
-      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-icon.png",
-  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -69,10 +62,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
-        width: 1376,
-        height: 768,
-        alt: "Flat-lay of a stack of hardcover books tied with red ribbon, a board game, a leather journal and fountain pen, a vinyl record, and a red stocking of bookmarks on a deep evergreen background",
+        url: "/images/barnes-noble-gift-card.png",
+        width: 1168,
+        height: 880,
+        alt: "Barnes & Noble $500 gift card with a green ribbon and bow",
       },
     ],
   },
@@ -80,7 +73,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/images/barnes-noble-gift-card.png"],
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: "/icon.svg",
   },
   other: {
     "apple-mobile-web-app-title": SITE_NAME,
@@ -88,10 +85,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1E5E3E",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
+  userScalable: true,
 }
 
 export default function RootLayout({
@@ -100,8 +98,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-white">
-      <body className={`${inter.variable} font-sans antialiased`}>
+    <html lang="en" className={inter.variable} style={{ backgroundColor: "#FFFFFF", colorScheme: "light" }}>
+      <body className="font-sans antialiased" style={{ backgroundColor: "#FFFFFF", color: "#111213" }}>
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>

@@ -1,5 +1,9 @@
-import BNRewardLander from "@/components/bn-lander"
+import BarnesNobleLander from "@/components/target-lander"
 
-export default function Page() {
-  return <BNRewardLander />
+export default function Home() {
+  return (
+    <main>
+      <BarnesNobleLander />
+    </main>
+  )
 }
