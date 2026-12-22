@@ -10,31 +10,17 @@ const inter = Inter({
 })
 
 const SITE_URL = "https://www.barnesandnoblediscounts.com"
-const SITE_NAME = "Barnes & Noble $500 Gift Card"
-const TITLE = "Barnes & Noble Gift Card"
+const SITE_NAME = "Barnes & Noble Discounts"
+const TITLE = "Barnes & Noble Discounts They Don't Advertise"
 const DESCRIPTION =
-  "Follow the steps below to receive your $500 gift card. Complete each step to qualify. Verification is required before your $500 gift card is issued."
+  "Discover how shoppers are unlocking hidden discounts on books, eReaders, toys, gifts and more."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "Barnes & Noble $500 gift card",
-    "Barnes & Noble gift card",
-    "Barnes & Noble promo code",
-    "Barnes & Noble deals",
-    "Barnes & Noble $500 gift card program",
-    "Barnes & Noble holiday savings",
-    "books",
-    "eReaders",
-    "toys",
-    "gifts",
-    "NOOK",
-    "bestsellers",
-    "holiday shopping deals",
-  ],
+  keywords: ["Barnes & Noble discounts", "Barnes & Noble deals", "Barnes & Noble discount program", "Barnes & Noble savings", "books", "eReaders", "toys", "gifts", "NOOK", "bestsellers", "shopping deals"],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -60,20 +46,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     siteName: SITE_NAME,
     locale: "en_US",
-    images: [
-      {
-        url: "/images/barnes-noble-gift-card.png",
-        width: 1168,
-        height: 880,
-        alt: "Barnes & Noble $500 gift card with a green ribbon and bow",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/images/barnes-noble-gift-card.png"],
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
